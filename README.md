@@ -1,30 +1,40 @@
-# Tension Lab — The Subtext Engine
+# Tension Lab
 
-**The real conversation is never the one you can hear.**
+**You've been in a conversation where nothing was wrong but nothing was happening.** No awkward silences — worse. Polite, pleasant, completely forgettable. You walked away and neither of you texted.
 
-A social skills training app that teaches the art of subtext — reading what's underneath words, communicating through implication, and navigating the space between what's said and what's meant.
+## The problem nobody teaches
 
-## Six Training Modes
+Every social skills resource teaches you *what to say*. Be confident. Ask questions. Give compliments. 
 
-| Mode | Guide | What it trains |
-|------|-------|----------------|
-| 🔮 **Decode** | Oracle | Read conversations and identify the real exchange happening underneath |
-| 🎭 **Translate** | Cipher | Given what you MEAN, learn to say it without saying it — three levels of indirectness |
-| 🪞 **Proxy** | Mirror | Conversations about one thing that are really about another |
-| ✨ **Rewrite** | Spark | Transform flat statements into versions with life and subtext |
-| 🔬 **Diagnose** | Scalpel | Find where conversations die + detect cringe (the self-audit skill) |
-| ⚡ **Spar** | Live Wire | AI-powered practice with real-time subtext coaching |
+None of them teach you what's actually happening — that the real conversation is never the one you can hear. That when someone says "it's kind of late for coffee," they're not talking about coffee. That when your friend says "busy but good," they're not good. That when a date says "this was fun" while lingering, the *lingering* is the message, not the words.
 
-## Design
+People who are magnetic in conversation aren't doing anything visible. They're operating in the gap between what's said and what's meant. And if you can't read that gap, you're responding to the wrong conversation every time.
 
-Frutiger Aero (2000s tech aesthetic) — aurora gradients, glassmorphism, bokeh particles, Nunito typography. Each mode has its own character guide and accent color.
+## What this actually is
 
-## Tech
+Tension Lab is a training app for **subtext** — the layer underneath words where desire, trust, discomfort, and attraction actually live. Six modes, each training a different skill:
 
-Single-file React (JSX). Spar mode uses the Anthropic API for AI conversation practice with dual-role responses (in-character partner + subtext coach).
+| | Mode | What it trains |
+|---|---|---|
+| 🔮 | **Decode** | Read real conversations and identify what's actually being negotiated underneath |
+| 🎭 | **Translate** | Given what you MEAN, learn to communicate it at three levels of indirectness |
+| 🪞 | **Proxy** | Spot conversations about one thing that are really about another (a movie debate that's actually about compatibility, a restaurant choice that's actually about who leads) |
+| ✨ | **Rewrite** | Take flat, forgettable statements and transform them into something with charge |
+| 🔬 | **Diagnose** | Identify exactly where conversations die + detect when "smooth" lines are actually cringe |
+| ⚡ | **Spar** | AI-powered practice with a dual-role partner who responds to your subtext (or lack of it) and coaches you in real time |
 
-## Philosophy
+## What makes this different
 
-This app doesn't teach "techniques" or "lines." It trains awareness — the ability to read what's actually happening in a conversation and respond to the unspoken thing. The core insight: **if it sounds rehearsed, it doesn't work.** The best communication sounds like it fell out of someone's mouth.
+This isn't a list of pickup lines or conversation "techniques." Those were in the first version — they got cut because they trained performance, not presence.
 
-Built across 5 iterations, each one killing the cheesy parts of the last.
+The app went through 5 complete rebuilds. Each one killed the parts that felt rehearsed, cheesy, or tryhard. What survived: **scenarios pulled from how people actually talk** — the trailing "or" that opens a door without walking through it, the silence after someone says something too real, the cooking photo that's actually an invitation.
+
+37 pieces of content. Zero named techniques. No scoring system. The only thing measured is whether you can read what's underneath — and say what you mean without saying it.
+
+## Built with
+
+Single-file React. Frutiger Aero aesthetic (2000s aurora gradients, glassmorphism, bokeh particles). Spar mode uses the Anthropic API. Each mode has a character guide with its own color and personality.
+
+## Try it
+
+Clone it. Open `App.jsx`. The subtext is waiting.
