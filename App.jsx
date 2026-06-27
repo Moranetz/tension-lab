@@ -701,9 +701,13 @@ function SparMode({ scenario, onBack }) {
     try {
       const history = next.map(m => `${m.role === "them" ? "Them" : "You"}: ${m.text}`).join("\n");
       const res = await fetch("https://api.anthropic.com/v1/messages", {
-        method: "POST", headers: { "Content-Type": "application/json" },
+        method: "POST", headers: {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01",
+          "anthropic-dangerous-direct-browser-access": "true",
+        },
         body: JSON.stringify({
-          model: "claude-sonnet-4-20250514", max_tokens: 900,
+          model: "claude-sonnet-4-6", max_tokens: 900,
           system: `You play two roles in a social skills training app focused on SUBTEXT.
 
 ROLE 1 — THE OTHER PERSON:
