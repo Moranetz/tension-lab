@@ -699,11 +699,19 @@ function SparMode({ scenario, onBack }) {
     const next = [...msgs, { role: "you", text }];
     setMsgs(next); setLoading(true); setFeedback(null);
     try {
+      // BYOK: key stays in the browser, sent only to Anthropic.
+      let key = "";
+      try { key = (localStorage.getItem("tl_anthropic_key") || "").trim(); } catch {}
+      if (!key && typeof window !== "undefined") {
+        key = (window.prompt("Paste your Anthropic API key to spar. It stays in your browser and is sent only to Anthropic.") || "").trim();
+        if (key) { try { localStorage.setItem("tl_anthropic_key", key); } catch {} }
+      }
+      if (!key) throw new Error("Add your Anthropic API key to use Spar.");
       const history = next.map(m => `${m.role === "them" ? "Them" : "You"}: ${m.text}`).join("\n");
       const res = await fetch("https://api.anthropic.com/v1/messages", {
-        method: "POST", headers: { "Content-Type": "application/json" },
+        method: "POST", headers: { "Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" },
         body: JSON.stringify({
-          model: "claude-sonnet-4-20250514", max_tokens: 900,
+          model: "claude-sonnet-5-5", thinking: { type: "disabled" }, max_tokens: 900,
           system: `You play two roles in a social skills training app focused on SUBTEXT.
 
 ROLE 1 — THE OTHER PERSON:
@@ -721,7 +729,7 @@ COACH: [2-4 sentences of feedback]`,
         }),
       });
       const data = await res.json();
-      const full = data.content?.[0]?.text || "";
+      const full = data.content?.find(b => b.type === "text")?.text || "";
       const reply = full.match(/REPLY:\s*([\s\S]*?)(?=COACH:|$)/)?.[1]?.trim() || "[silence]";
       const coach = full.match(/COACH:\s*([\s\S]*)/)?.[1]?.trim() || "";
       setMsgs(p => [...p, { role: "them", text: reply }]);
