@@ -711,7 +711,7 @@ function SparMode({ scenario, onBack }) {
       const res = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST", headers: { "Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" },
         body: JSON.stringify({
-          model: "claude-sonnet-5-5", thinking: { type: "disabled" }, max_tokens: 900,
+          model: "claude-sonnet-5-5", thinking: { type: "between_tools" }, max_tokens: 900,
           system: `You play two roles in a social skills training app focused on SUBTEXT.
 
 ROLE 1 — THE OTHER PERSON:
@@ -728,13 +728,14 @@ COACH: [2-4 sentences of feedback]`,
           messages: [{ role: "user", content: history }],
         }),
       });
+      if (!res.ok) throw new Error(`API ${res.status}`);
       const data = await res.json();
       const full = data.content?.find(b => b.type === "text")?.text || "";
       const reply = full.match(/REPLY:\s*([\s\S]*?)(?=COACH:|$)/)?.[1]?.trim() || "[silence]";
       const coach = full.match(/COACH:\s*([\s\S]*)/)?.[1]?.trim() || "";
       setMsgs(p => [...p, { role: "them", text: reply }]);
       if (coach) setFeedback(coach);
-    } catch { setFeedback("(Connection issue — try again)"); }
+    } catch { setFeedback("The AI didn't answer. Check your API key and try again."); }
     setLoading(false);
   };
 
