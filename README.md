@@ -1,6 +1,12 @@
 # Tension Lab
 
-Practice for noticing what people mean when they don't say it. "It's kind of late for coffee" is rarely about coffee.
+People often pick the smallest subject available to say the biggest thing they mean.
+
+"It's kind of late for coffee though, right?" could be about caffeine. In the first exercise it's a person checking whether the other wants the evening to end. Later, two people can't agree on dinner, and "we always do Thai" is about the "always".
+
+There are six ways to practise. You work out what a conversation is really about, say one thing at three levels of directness, spot the stand-in for the real argument, fix a flat line, find where a chat died, or talk to an AI that stays in character and then coaches you.
+
+Talking this way protects both people, because either can pretend it was only about coffee. It also means you can be wrong and never find out. The app has the same problem. I wrote the conversations and decided what they meant, so it's teaching my reading, and somebody who hears it differently isn't necessarily mistaken.
 
 | Mode | What you do | Items |
 |---|---|---|
@@ -10,8 +16,6 @@ Practice for noticing what people mean when they don't say it. "It's kind of lat
 | Rewrite | Make a flat line more interesting | 8 |
 | Diagnose | Find where a conversation died | 8 |
 | Spar | Talk to an AI that stays in character and then coaches you | 10 |
-
-I wrote the conversations and the answers, so they are one person's reading. Other readings are possible, and nobody has tested whether practising here helps.
 
 ## Run it
 
