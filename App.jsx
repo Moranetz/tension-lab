@@ -274,6 +274,15 @@ const SPAR_SCENARIOS = [
 
 // ── Styles & helpers ─────────────────────────────────────────
 
+// What to tell someone when the AI doesn't answer. Never the server's own JSON.
+function apiMessage(status, body) {
+  if (status === 401 || status === 403) return "Anthropic didn't accept that key. Try again and you'll be asked for a new one.";
+  if (status === 402 || (status === 400 && /credit balance/i.test(body))) return "The Anthropic account for this key is out of credit.";
+  if (status === 429) return "Too many requests for this key right now. Wait a minute and try again.";
+  if (status >= 500) return "Anthropic is busy or down. Wait a minute and try again.";
+  return `Anthropic refused the request (error ${status}).`;
+}
+
 const glass = (strength = 0.15) => ({
   background: `linear-gradient(135deg, rgba(255,255,255,${strength}), rgba(255,255,255,${strength * 0.3}))`,
   backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)",
@@ -728,14 +737,23 @@ COACH: [2-4 sentences of feedback]`,
           messages: [{ role: "user", content: history }],
         }),
       });
-      if (!res.ok) throw new Error(`API ${res.status}`);
+      if (!res.ok) {
+        // A key that was refused is forgotten, so the next try asks for a new one.
+        if (res.status === 401 || res.status === 403) { try { localStorage.removeItem("tl_anthropic_key"); } catch {} }
+        throw new Error(apiMessage(res.status, await res.text()));
+      }
       const data = await res.json();
       const full = data.content?.find(b => b.type === "text")?.text || "";
-      const reply = full.match(/REPLY:\s*([\s\S]*?)(?=COACH:|$)/)?.[1]?.trim() || "[silence]";
+      const reply = full.match(/REPLY:\s*([\s\S]*?)(?=COACH:|$)/)?.[1]?.trim();
       const coach = full.match(/COACH:\s*([\s\S]*)/)?.[1]?.trim() || "";
+      if (!reply) throw new Error("The AI didn't give a usable answer. Try again.");
       setMsgs(p => [...p, { role: "them", text: reply }]);
       if (coach) setFeedback(coach);
-    } catch { setFeedback("The AI didn't answer. Check your API key and try again."); }
+    } catch (e) {
+      // Put the line back in the box, so it can be sent again without retyping.
+      setMsgs(msgs); setInput(text);
+      setFeedback(e instanceof TypeError ? "Couldn't reach Anthropic. Check your connection and try again." : e.message);
+    }
     setLoading(false);
   };
 
