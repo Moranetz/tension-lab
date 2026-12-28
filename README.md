@@ -1,7 +1,5 @@
 # Tension Lab
 
-People often pick the smallest subject available to say the biggest thing they mean.
-
 "It's kind of late for coffee though, right?" could be about caffeine. In the first exercise it's a person checking whether the other wants the evening to end. Later, two people can't agree on dinner, and "we always do Thai" is about the "always".
 
 There are six ways to practise. You work out what a conversation is really about, say one thing at three levels of directness, spot the stand-in for the real argument, fix a flat line, find where a chat died, or talk to an AI that stays in character and then coaches you.
